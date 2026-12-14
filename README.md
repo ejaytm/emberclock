@@ -48,7 +48,7 @@ Answer `y` to add the marketplace, then pick the user scope so Emberclock loads 
 
 ### Update
 
-Every commit to `main` is a new version. To get the latest, fetch the marketplace, then update the plugin and restart the session:
+Claude Code offers an update when Emberclock's version changes, which happens with each [release](https://github.com/it-works-on-local-dev/emberclock/releases). Installing or updating copies `main` as it is at that moment, so between releases you can get commits that aren't in a release yet, under the last release's version. To get the latest, fetch the marketplace, then update the plugin and restart the session:
 
 ```bash
 claude plugin marketplace update emberclock
@@ -98,6 +98,12 @@ claude plugin test .
 ```
 
 `tsc` needs Claude Code's type declarations in `.claude-plugin/types/`, which Claude Code writes (git-ignored) the first time it loads the mod from this folder, so it runs locally only. CI and the review's checks run `validate`, which reports type errors as warnings, and `test`. The mod targets Claude Code 2.1.341 or newer.
+
+### Releases
+
+[release-please](https://github.com/googleapis/release-please) keeps a Release PR open with the next version and its changelog, built from the pull request titles, which follow [Conventional Commits](https://www.conventionalcommits.org/): `fix:` makes a patch version and `feat:` a minor one. A breaking change (`feat!:`) makes a minor version below 1.0.0 and a major one after.
+
+Merging the Release PR bumps `version` in `.claude-plugin/plugin.json` and creates the `vX.Y.Z` tag and the GitHub Release. Don't change that version by hand.
 
 ## License
 
