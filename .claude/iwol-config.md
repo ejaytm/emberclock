@@ -48,7 +48,7 @@ CI: none.
 - **Base branch:** `main`. The skills use it wherever they say `main`.
 - **Worktrees:** `.claude/worktrees/`, which must be listed in the tracked `.gitignore` so fresh clones ignore it too.
 - **Worktree setup:** none. `/iwol:implement` and `/iwol:beads-implement` follow it in each worktree they create. Clean-up needs no pointer: `/iwol:ship` removes a merged PR's worktree itself.
-- **Merge method:** `squash`; the skill passes `--delete-branch`.
+- **Merge method:** `squash`; GitHub deletes the branch on merge.
 - **PR title format:** `conventional commit`. Keep `@word` out of PR titles: release-please links every `@word` in a title to that GitHub user's profile, which leaves a bogus link in the changelog.
 - **Merge order:** none
 - **Auto-merge:** never. The skills merge PRs themselves and never enable GitHub's auto-merge.
