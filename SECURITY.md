@@ -6,8 +6,8 @@ Please don't open a public issue for a security problem. Report it privately thr
 GitHub's **Security → Report a vulnerability** form on this repository, with the steps to
 reproduce it and the Emberclock commit or version you saw it on.
 
-You can expect a first reply within a week. Fixes land on `main`; marketplace installs pick
-them up on their next update.
+You can expect a first reply within a week. Fixes ship in a new release; marketplace installs
+pick it up on their next update.
 
 ## Scope
 

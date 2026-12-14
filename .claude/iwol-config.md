@@ -58,4 +58,9 @@ Always untracked here. Never stage them: `plans/`.
 
 ## Releases
 
-Releases: none.
+- **Release PR branch:** `release-please--branches--main`
+- **Release workflow:** `release.yml`
+- **Deploy workflow:** `none`
+- **Production version:** `none`
+- **Migrations to check before a release:** `none`
+- **Rollback:** `none`
