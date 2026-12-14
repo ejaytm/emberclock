@@ -41,7 +41,10 @@ Always untracked here. Never stage them: `plans/`.
 
 ## CI
 
-CI: none.
+- **Workflow:** `ci.yml`, gating job `check`, on every pull request and every push to `main`. It runs the full check.
+- **Runs on:** hosted. CI uses GitHub-hosted runners only, so a queued job is only waiting for GitHub.
+- **Recovering a stuck run:** none documented.
+- **Waiting for CI:** `/iwol:ship` waits for a pushed commit's run with its `scripts/wait-for-ci.sh` and the workflow file named above, for 20 minutes (the script's `--minutes`).
 
 ## Git and GitHub
 
