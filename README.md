@@ -48,7 +48,7 @@ Answer `y` to add the marketplace, then pick the user scope so Emberclock loads 
 
 ### Update
 
-Updates come with each [release](https://github.com/it-works-on-local-dev/emberclock/releases), not with every commit to `main`. To get the latest, fetch the marketplace, then update the plugin and restart the session:
+Claude Code offers an update when Emberclock's version changes, which happens with each [release](https://github.com/it-works-on-local-dev/emberclock/releases). Installing or updating copies `main` as it is at that moment, so between releases you can get commits that aren't in a release yet, under the last release's version. To get the latest, fetch the marketplace, then update the plugin and restart the session:
 
 ```bash
 claude plugin marketplace update emberclock
