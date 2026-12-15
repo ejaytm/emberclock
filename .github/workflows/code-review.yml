@@ -28,5 +28,5 @@ jobs:
       review-app-client-id: ${{ vars.REVIEW_APP_CLIENT_ID }}
       approve: true
       checks: |
-        run_step check validate npx -y @anthropic-ai/claude-code plugin validate .
-        run_step check test npx -y @anthropic-ai/claude-code plugin test .
+        run_step check validate npx -y @anthropic-ai/claude-code@2.1.347 plugin validate .
+        run_step check test npx -y @anthropic-ai/claude-code@2.1.347 plugin test .
