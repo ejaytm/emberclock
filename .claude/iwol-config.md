@@ -23,7 +23,7 @@ None.
 
 ## Files to leave alone
 
-Always untracked here. Never stage them: `plans/`.
+Always untracked here. Never stage them: none.
 
 ## Review
 
