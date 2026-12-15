@@ -22,8 +22,10 @@ jobs:
         with:
           node-version-file: .nvmrc
 
+      # Pinned, like the review checks in code-review.yml, so a new release can't change what CI
+      # validates and tests against; bump both together.
       - name: Install Claude Code CLI
-        run: npm install -g @anthropic-ai/claude-code
+        run: npm install -g @anthropic-ai/claude-code@2.1.347
 
       - name: Validate plugin
         run: claude plugin validate .
