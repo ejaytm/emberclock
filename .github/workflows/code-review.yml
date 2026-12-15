@@ -27,6 +27,8 @@ jobs:
       package-manager: npm
       review-app-client-id: ${{ vars.REVIEW_APP_CLIENT_ID }}
       approve: true
+      # Pinned to the same Claude Code version as ci.yml's install step; bump both together
+      # (Dependabot doesn't update versions inside these strings).
       checks: |
         run_step check validate npx -y @anthropic-ai/claude-code@2.1.347 plugin validate .
         run_step check test npx -y @anthropic-ai/claude-code@2.1.347 plugin test .
