@@ -1,9 +1,14 @@
-.claude/worktrees/
+# macOS
 .DS_Store
+
+# Dependencies
+node_modules/
+
+# Claude Code's type declarations for the mod, written when it loads this folder
 .claude-plugin/types/
 
-# Local planning notes, never published
-plans/
+# Logs
+*.log
 
 # Secrets and local environment: keep them out of this public repository
 .env
@@ -13,8 +18,10 @@ plans/
 *.key
 *.p12
 *.pfx
-.claude/settings.local.json
 
-# Tooling output
-node_modules/
-*.log
+# Claude Code: personal settings and the worktrees the iwol skills make
+.claude/settings.local.json
+.claude/worktrees/
+
+# Local plans from /iwol:grill-me, never committed. Anchored, so a nested plans/ folder still shows.
+/plans/
