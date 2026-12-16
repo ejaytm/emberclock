@@ -7,7 +7,7 @@ The orchestrator runs these itself; sub-agents never do.
 - **Full check:** `claude plugin validate . && claude plugin test .`
 - **Finding every failure:** the full check stops at the first failing command; run `claude plugin validate .` and `claude plugin test .` each on its own to see every failure.
 - **Local typecheck:** `npx -y -p typescript tsc -p .`, run locally only, once Claude Code has loaded the mod from this folder and written its type declarations to the git-ignored `.claude-plugin/types/`. It isn't part of the full check: CI has no way to lay those files, so `claude plugin validate` stands in there, reporting type errors as warnings.
-- **Workflow lint:** after a change under `.github/`, run `actionlint` from the repository root with `shellcheck` on the PATH, as CI's `check` job does after the full check. Without shellcheck, actionlint skips the `run:` scripts without saying so. CI pins their versions in `ci.yml`'s `Lint the workflows` step (`brew install actionlint shellcheck`).
+- **Workflow lint:** after a change under `.github/`, run `actionlint` from the repository root with `shellcheck` on the PATH, as CI's `check` job does after the full check. Without shellcheck, actionlint skips the `run:` scripts without saying so. CI downloads the versions pinned in `ci.yml`'s `Lint the workflows` step; locally, `brew install actionlint shellcheck` installs the newest ones, which can report differently.
 - **Format:** none
 - **Format check:** none
 - **Post-wave refresh:** none
