@@ -7,6 +7,7 @@ The orchestrator runs these itself; sub-agents never do.
 - **Full check:** `claude plugin validate . && claude plugin test .`
 - **Finding every failure:** the full check stops at the first failing command; run `claude plugin validate .` and `claude plugin test .` each on its own to see every failure.
 - **Local typecheck:** `npx -y -p typescript tsc -p .`, run locally only, once Claude Code has loaded the mod from this folder and written its type declarations to the git-ignored `.claude-plugin/types/`. It isn't part of the full check: CI has no way to lay those files, so `claude plugin validate` stands in there, reporting type errors as warnings.
+- **Workflow lint:** after a change under `.github/`, run `actionlint` from the repository root with `shellcheck` on the PATH, as CI's `check` job does after the full check. Without shellcheck, actionlint skips the `run:` scripts without saying so. CI pins their versions in `ci.yml`'s `Lint the workflows` step (`brew install actionlint shellcheck`).
 - **Format:** none
 - **Format check:** none
 - **Post-wave refresh:** none
@@ -42,7 +43,7 @@ Always untracked here. Never stage them: none.
 
 ## CI
 
-- **Workflow:** `ci.yml`, gating job `check`, on every pull request and every push to `main`. It runs the full check.
+- **Workflow:** `ci.yml`, gating job `check`, on every pull request and every push to `main`. It runs the full check, then lints the workflow files with actionlint.
 - **Runs on:** hosted. CI uses GitHub-hosted runners only, so a queued job is only waiting for GitHub.
 - **Recovering a stuck run:** none documented.
 - **Waiting for CI:** `/iwol:ship` waits for a pushed commit's run with its `scripts/wait-for-ci.sh` and the workflow file named above, for 20 minutes (the script's `--minutes`).
