@@ -1,12 +1,24 @@
-# The CI workflow uses actions at major tags (@v7), so minor and patch releases arrive without a PR,
-# and this opens one each week for any action whose next major version is out. GitHub Actions are the
-# only dependencies here: add an npm entry if the repository gains a package.json.
+# The CI workflow uses actions at major tags (@v7), so minor and patch releases arrive without a PR.
+# This opens one grouped PR a week, on Monday, for the actions whose next major version is out,
+# 7 days after release. GitHub Actions are the only dependencies here: add an npm entry if the
+# repository gains a package.json.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+      day: monday
+      time: '08:00'
+      timezone: Asia/Manila
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      github-actions:
+        patterns: ['*']
     ignore:
       # The review stub's reusable workflow, written and upgraded by /iwol:setup.
       - dependency-name: it-works-on-local-dev/code-review*

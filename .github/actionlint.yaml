@@ -1,0 +1,11 @@
+# Settings for actionlint, which ci.yml runs on every workflow file.
+#
+# actionlint 1.7.12 ships stale metadata for actions/create-github-app-token@v3: it still lists
+# app-id as required and doesn't know client-id, which v3 accepts (app-id is now optional and
+# deprecated in its favour). Drop these lines once actionlint ships fixed metadata:
+# https://github.com/rhysd/actionlint/issues/669
+paths:
+  .github/workflows/release.yml:
+    ignore:
+      - '^missing input "app-id" which is required by action "actions/create-github-app-token@v3"\.'
+      - '^input "client-id" is not defined in action "actions/create-github-app-token@v3"\.'
