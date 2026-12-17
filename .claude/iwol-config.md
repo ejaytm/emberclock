@@ -43,7 +43,7 @@ Always untracked here. Never stage them: none.
 
 ## CI
 
-- **Workflow:** `ci.yml`, gating job `check`, on every pull request and every push to `main`. It runs the full check, then lints the workflow files with actionlint.
+- **Workflow:** `ci.yml`, gating job `check`, on every pull request and every push to `main`; a new push to a pull request cancels its older run, and `main` keeps every run. It runs the full check, then lints the workflow files with actionlint.
 - **Runs on:** hosted. CI uses GitHub-hosted runners only, so a queued job is only waiting for GitHub.
 - **Recovering a stuck run:** none documented.
 - **Waiting for CI:** `/iwol:ship` waits for a pushed commit's run with its `scripts/wait-for-ci.sh` and the workflow file named above, for 20 minutes (the script's `--minutes`).
