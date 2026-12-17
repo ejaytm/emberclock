@@ -33,22 +33,22 @@ No clone needed: this repository is its own plugin marketplace. Install with any
 At the prompt of a Claude Code session in a terminal:
 
 ```text
-/plugin install emberclock --marketplace it-works-on-local-dev/emberclock
+/plugin install emberclock --marketplace ejaytm/emberclock
 ```
 
 From a shell:
 
 ```bash
-claude plugin install emberclock --marketplace it-works-on-local-dev/emberclock
+claude plugin install emberclock --marketplace ejaytm/emberclock
 ```
 
-In the desktop app, where `/plugin` doesn't run: click **+** next to the prompt box, then **Plugins**, **Add marketplace** with `it-works-on-local-dev/emberclock`, then **Add plugin**.
+In the desktop app, where `/plugin` doesn't run: click **+** next to the prompt box, then **Plugins**, **Add marketplace** with `ejaytm/emberclock`, then **Add plugin**.
 
 Answer `y` to add the marketplace, then pick the user scope so Emberclock loads in every session, the desktop app's Code tab included. It is active as soon as it installs.
 
 ### Update
 
-Claude Code offers an update when Emberclock's version changes, which happens with each [release](https://github.com/it-works-on-local-dev/emberclock/releases). Installing or updating copies `main` as it is at that moment, so between releases you can get commits that aren't in a release yet, under the last release's version. To get the latest, fetch the marketplace, then update the plugin and restart the session:
+Claude Code offers an update when Emberclock's version changes, which happens with each [release](https://github.com/ejaytm/emberclock/releases). Installing or updating copies `main` as it is at that moment, so between releases you can get commits that aren't in a release yet, under the last release's version. To get the latest, fetch the marketplace, then update the plugin and restart the session:
 
 ```bash
 claude plugin marketplace update emberclock
