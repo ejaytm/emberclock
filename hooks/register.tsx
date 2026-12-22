@@ -50,6 +50,7 @@ const agents = atom({ plugin: 'emberclock', key: 'agents' } as const, {}, { shap
 const cacheFallback = atom({ plugin: 'emberclock', key: 'cacheFallback' } as const, {}, { shape: 'fallback-1' })
 const cacheToast = atom({ plugin: 'emberclock', key: 'cacheToast' } as const, null, { shape: 'cache-toast-1' })
 const usage = atom({ plugin: 'emberclock', key: 'usage' } as const, null, { shape: 'usage-1' })
+const sessionWindow = atom({ plugin: 'emberclock', key: 'sessionWindow' } as const, null)
 const readings = atom({ plugin: 'emberclock', key: 'readings' } as const, [], { shape: 'readings-1' })
 const settings = atom({ plugin: 'emberclock', key: 'settings' } as const, DEFAULT_SETTINGS, { shape: 'settings-1' })
 const isContextStale = atom({ plugin: 'emberclock', key: 'isContextStale' } as const, false)
@@ -70,6 +71,7 @@ async function model($: $): Promise<Model> {
     agents: await read($, agents),
     cacheFallback: await read($, cacheFallback),
     usage: await read($, usage),
+    sessionWindow: await read($, sessionWindow),
     readings: await read($, readings),
     isContextStale: await read($, isContextStale),
     isBusy: await read($, isBusy),
@@ -94,6 +96,17 @@ function snapshotOf(e: Pick<SessionUsage, 'context' | 'rateLimits' | 'cost' | 'p
             lastMissCauses: cache.lastMissCauses === undefined ? undefined : [...cache.lastMissCauses],
           },
   }
+}
+
+/**
+ * Reads the session's context window setting. The plain usage figures carry
+ * only the model's maximum; the breakdown carries the window the session
+ * compacts at. `summary` estimates locally, with no request.
+ */
+async function refreshSessionWindow($: $): Promise<void> {
+  const measured = await $.session.usage({ breakdown: 'summary' }).catch(() => undefined)
+  const window = measured?.context.breakdown?.rawMaxTokens
+  await update($, sessionWindow, () => (window !== undefined && window > 0 ? window : null))
 }
 
 function settingsOf(value: unknown): Settings {
@@ -344,6 +357,8 @@ async function runCommand($: $, args: string): Promise<string> {
   const [first, second, third] = words
 
   if (words.length === 0) {
+    await refreshSessionWindow($)
+
     return reportText(await model($), await $.clock.now())
   }
 
@@ -402,6 +417,7 @@ export const register: Register = on => {
     } catch {
       // The first session.measure fills it in.
     }
+    await refreshSessionWindow($).catch(() => undefined)
     await armCacheToast($).catch(() => undefined)
 
     return next(e)
@@ -572,6 +588,10 @@ async function onTick($: $): Promise<void> {
 async function onMeasure($: $, e: SessionMeasureInput): Promise<void> {
   const snapshot = snapshotOf(e)
   await update($, usage, () => snapshot)
+
+  if (e.changed.includes('context')) {
+    await refreshSessionWindow($).catch(() => undefined)
+  }
   const t = await $.clock.now()
 
   // Only a measurement whose limits moved is a new reading: re-stamping

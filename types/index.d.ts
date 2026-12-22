@@ -46,6 +46,7 @@ export type CacheFallback = {
 
 /** The engine's last measurement of the session, as `session.measure` pushed it. */
 export type UsageSnapshot = {
+  /** `window` is the model's own maximum; `sessionWindow` holds the smaller one the session is set to. */
   context: { tokens?: number; window: number; percent?: number }
   /** The limit windows the account reports; empty when it has none. */
   rateLimits: { kind: string; percentUsed: number; resetsAt?: string }[]
@@ -84,6 +85,8 @@ declare module 'claude-code' {
       /** The cache expiry already toasted, so one idle stretch toasts once. */
       cacheToast: Shaped<number | null>
       usage: Shaped<UsageSnapshot | null>
+      /** The window the session compacts at, in tokens; null when the engine didn't say. */
+      sessionWindow: number | null
       readings: Shaped<Reading[]>
       settings: Shaped<Settings>
       /** True after /clear or a compaction, until the next main response. */

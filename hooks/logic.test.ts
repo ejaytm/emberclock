@@ -202,6 +202,7 @@ describe('the band line', () => {
       agents: {},
       cacheFallback: {},
       usage: null,
+      sessionWindow: null,
       readings: [],
       isContextStale: false,
       isBusy: false,
