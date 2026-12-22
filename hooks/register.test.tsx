@@ -43,6 +43,8 @@ type World = {
   usage: SessionUsage
   /** The context window the session is set to; absent, the engine gives no breakdown. */
   sessionWindow?: number
+  /** Makes a read of the breakdown fail. */
+  isBreakdownFailing?: boolean
   /** What the next model request answers with. */
   step: TurnUsage | null
   clock: ReturnType<typeof mock.clock>
@@ -79,12 +81,18 @@ function world(on: On, store: Record<string, unknown> = {}): World {
   mock.store(on, store)
   on('command.register', (_, e) => ({ value: { command: e.name } }))
   on('session.start', (_, e) => ({ cwd: e.cwd }))
-  on('session.usage', (_, e) => ({
-    value:
-      e.breakdown === undefined || w.sessionWindow === undefined
-        ? w.usage
-        : { ...w.usage, context: { ...w.usage.context, breakdown: breakdown(w.sessionWindow) } },
-  }))
+  on('session.usage', (_, e) => {
+    if (e.breakdown !== undefined && w.isBreakdownFailing) {
+      throw new Error('no breakdown')
+    }
+
+    return {
+      value:
+        e.breakdown === undefined || w.sessionWindow === undefined
+          ? w.usage
+          : { ...w.usage, context: { ...w.usage.context, breakdown: breakdown(w.sessionWindow) } },
+    }
+  })
   on('session.measure', (_, e) => ({ changed: e.changed }))
   on('agent.list', () => ({ value: w.agents }))
   on('ui.toast', (_, e) => {
@@ -217,6 +225,19 @@ test('context is measured against the session window, not the model maximum', as
   // An engine that gives no breakdown leaves the model's own window.
   w.sessionWindow = undefined
   expect(await command($, '')).toContain('8%  84k of 1M')
+})
+
+test('a failed window read keeps the last known session window', async ($, on) => {
+  const w = world(on)
+  const context = { tokens: 84_000, window: 1_000_000, percent: 8 }
+  w.sessionWindow = 200_000
+  await start($)
+  await step($, w, usage())
+  await measure($, { context })
+  w.isBreakdownFailing = true
+  await measure($, { context })
+
+  expect(await bandText($, 'desktop')).toContain('ctx 42% 84k')
 })
 
 test('before the first response the band waits', async ($, on) => {

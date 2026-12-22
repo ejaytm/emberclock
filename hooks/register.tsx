@@ -101,11 +101,16 @@ function snapshotOf(e: Pick<SessionUsage, 'context' | 'rateLimits' | 'cost' | 'p
 /**
  * Reads the session's context window setting. The plain usage figures carry
  * only the model's maximum; the breakdown carries the window the session
- * compacts at. `summary` estimates locally, with no request.
+ * compacts at. `summary` estimates locally, with no request. A failed read
+ * keeps the last known window; only an answer without one clears it.
  */
 async function refreshSessionWindow($: $): Promise<void> {
   const measured = await $.session.usage({ breakdown: 'summary' }).catch(() => undefined)
-  const window = measured?.context.breakdown?.rawMaxTokens
+
+  if (measured === undefined) {
+    return
+  }
+  const window = measured.context.breakdown?.rawMaxTokens
   await update($, sessionWindow, () => (window !== undefined && window > 0 ? window : null))
 }
 
