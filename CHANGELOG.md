@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/ejaytm/emberclock/compare/v0.1.0...v0.1.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* measure context against the session's context window setting ([#16](https://github.com/ejaytm/emberclock/issues/16)) ([370fbeb](https://github.com/ejaytm/emberclock/commit/370fbeb09678232c359aa18587299fbe1e3747bb))
+
 ## 0.1.0 (2026-12-15)
 
 
