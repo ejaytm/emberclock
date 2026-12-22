@@ -12,7 +12,7 @@ Everything comes from Claude Code itself: Emberclock makes no network calls and 
 ◆ ctx 42% 84k · 5h 37% ⚠ full in 1h12m · wk 12% ✓ · cache 3:41 · ~$1.23 · ⚙2
 ```
 
-- `ctx`: how full the main conversation's context window is.
+- `ctx`: how full the main conversation's context window is, measured against the window the session is set to (its auto-compact window) rather than the model's maximum.
 - `5h` and `wk`: the 5-hour and weekly plan limits, with a prediction. The 5-hour one projects the last 15 minutes' pace; the weekly one projects the week's average pace. Both say `measuring…` until there are two readings at least 3 minutes apart. A gateway's spend limit shows as a third meter.
 - `cache`: time left before the prompt cache goes cold. It says `warm` while a turn runs, turns amber in the last minute (5-minute cache) or last 5 minutes (1-hour cache), and says `cold` after. A `~` means it is estimated from the last response, because Claude Code gave no expiry.
 - `~$1.23`: the session's estimated cost, subagents included. It is an estimate, not a bill; a `*` means a model's price was unknown.

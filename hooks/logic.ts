@@ -638,6 +638,8 @@ export type Model = {
   agents: Record<string, AgentSnapshot>
   cacheFallback: CacheFallback
   usage: UsageSnapshot | null
+  /** The session's context window setting; null falls back to the model's window. */
+  sessionWindow: number | null
   readings: Reading[]
   isContextStale: boolean
   isBusy: boolean
@@ -672,10 +674,17 @@ export function hasResponse(model: Model): boolean {
   return model.tokens.responses > 0 || model.usage?.context.tokens !== undefined
 }
 
-function contextPercent(usage: UsageSnapshot): number | undefined {
-  const { tokens, window, percent } = usage.context
+/** The window context is measured against: the session's setting, else the model's maximum. */
+function contextWindow(model: Model, usage: UsageSnapshot): number {
+  return model.sessionWindow ?? usage.context.window
+}
 
-  if (percent !== undefined) {
+function contextPercent(model: Model, usage: UsageSnapshot): number | undefined {
+  const { tokens, percent } = usage.context
+  const window = contextWindow(model, usage)
+
+  // The engine's percentage is a share of the model's window.
+  if (percent !== undefined && window === usage.context.window) {
     return percent
   }
 
@@ -697,7 +706,7 @@ export function bandSegments(model: Model, now: number, isWorking: boolean): Seg
   }
   const usage = model.usage
   const segments: Segment[] = []
-  const percent = contextPercent(usage)
+  const percent = contextPercent(model, usage)
 
   if (model.isContextStale || usage.context.tokens === undefined || percent === undefined) {
     segments.push({ id: 'ctx', text: 'ctx —' })
@@ -815,11 +824,11 @@ export function reportLines(model: Model, now: number, width: number): Line[] {
   if (!hasResponse(model) || usage === null) {
     push('  waiting for first response', { isDim: true })
   } else if (model.isContextStale || usage.context.tokens === undefined) {
-    push(`  — of ${formatTokens(usage.context.window)} (until the next response)`, { isDim: true })
+    push(`  — of ${formatTokens(contextWindow(model, usage))} (until the next response)`, { isDim: true })
   } else {
-    const percent = contextPercent(usage) ?? 0
+    const percent = contextPercent(model, usage) ?? 0
     push(
-      `  ${bar(percent, barWidth)} ${percent}%  ${formatTokens(usage.context.tokens)} of ${formatTokens(usage.context.window)}`,
+      `  ${bar(percent, barWidth)} ${percent}%  ${formatTokens(usage.context.tokens)} of ${formatTokens(contextWindow(model, usage))}`,
       toneOf(contextColor(percent)),
     )
   }
